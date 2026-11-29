@@ -47,10 +47,10 @@ jobs:
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --with-deps chromium-headless-shell
 
-      - name: Run database migrations
-        env:
-          ZEITY_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/zeity
-        run: pnpm --dir libs/database run migrate
+      # - name: Run database migrations
+      #   env:
+      #     ZEITY_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/zeity
+      #   run: pnpm --dir libs/database run migrate
 
       - name: Run E2E tests
         env:
