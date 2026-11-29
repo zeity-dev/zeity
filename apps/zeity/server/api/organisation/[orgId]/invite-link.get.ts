@@ -1,6 +1,6 @@
 import { createError, defineEventHandler, getRequestURL } from 'nuxt/server';
 import { z } from 'zod';
-import { requireUserSession } from '#imports';
+import { requireAuthenticatedUserSession as requireUserSession } from '#server/utils/auth';
 import { getSafeRouterParams } from '#server/utils/zod';
 import { generateToken } from '~~/server/utils/jwt';
 import { useJwtSecret } from '~~/server/utils/jwt-secret';

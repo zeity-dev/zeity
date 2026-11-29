@@ -1,7 +1,7 @@
 import { createError, defineHandler } from 'nuxt/server';
 import { z } from 'zod';
-import { requireUserSession } from '#imports';
-import { eq, useDrizzle } from '#server/utils/drizzle';
+import { requireAuthenticatedUserSession as requireUserSession } from '#server/utils/auth';
+import { and, eq, useDrizzle } from '#server/utils/drizzle';
 import { getSafeRouterParams } from '#server/utils/zod';
 import { organisations } from '@zeity/database/organisation';
 import { organisationInvites } from '@zeity/database/organisation-invite';
@@ -36,7 +36,12 @@ export default defineHandler(async event => {
     .select()
     .from(organisationInvites)
     .leftJoin(organisations, eq(organisations.id, organisationInvites.organisationId))
-    .where(eq(organisationInvites.id, params.data.inviteId))
+    .where(
+      and(
+        eq(organisationInvites.id, params.data.inviteId),
+        eq(organisationInvites.organisationId, params.data.orgId),
+      ),
+    )
     .limit(1)
     .then(res => res[0] || { organisation: null, organisation_invite: null });
 

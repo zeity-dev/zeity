@@ -1,4 +1,6 @@
 import { createError, getCookie, setCookie, type RequestEvent } from 'nuxt/server';
+import { requireUserSession } from '#imports';
+import { getOrganisationMemberByUserId } from '#server/utils/organisation';
 
 const ORGANISATION_COOKIE_NAME = 'organisation';
 
@@ -7,24 +9,36 @@ export function useOrganisationSession(event: RequestEvent) {
 
   return {
     value,
-    setValue: (value: string) => {
-      setCookie(event, ORGANISATION_COOKIE_NAME, value);
+    setValue: (organisationId: string) => {
+      setCookie(event, ORGANISATION_COOKIE_NAME, organisationId);
     },
   };
 }
 
-export function requireOrganisationSession(event: RequestEvent) {
-  const session = useOrganisationSession(event);
+export async function requireOrganisationSession(event: RequestEvent) {
+  const userSession = await requireUserSession(event);
+  const organisationSession = useOrganisationSession(event);
 
-  if (!session.value) {
+  if (!organisationSession.value) {
     throw createError({
       status: 400,
       message: 'Organisation not set',
     });
   }
 
+  const member = await getOrganisationMemberByUserId(
+    organisationSession.value,
+    userSession.user.id,
+  );
+  if (!member) {
+    throw createError({
+      status: 403,
+      message: 'Forbidden',
+    });
+  }
+
   return {
-    ...session,
-    value: session.value,
+    ...organisationSession,
+    value: organisationSession.value,
   };
 }

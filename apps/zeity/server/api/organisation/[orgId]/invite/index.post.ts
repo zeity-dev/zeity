@@ -1,6 +1,6 @@
 import { createError, defineHandler, readValidatedBody } from 'nuxt/server';
 import { z } from 'zod';
-import { requireUserSession } from '#imports';
+import { requireAuthenticatedUserSession as requireUserSession } from '#server/utils/auth';
 import { eq, useDrizzle } from '#server/utils/drizzle';
 import { getSafeRouterParams } from '#server/utils/zod';
 import { organisations } from '@zeity/database/organisation';

@@ -1,9 +1,10 @@
 import { createError, defineHandler, getValidatedQuery } from 'nuxt/server';
 import { z } from 'zod';
-import { requireUserSession } from '#imports';
+import { requireAuthenticatedUserSession as requireUserSession } from '#server/utils/auth';
 import { and, useDrizzle } from '#server/utils/drizzle';
 import { getSafeRouterParams } from '#server/utils/zod';
 import { asc, eq, ilike } from '@zeity/database';
+import { organisationTeams } from '@zeity/database/organisation-team';
 import { organisationMembers } from '@zeity/database/organisation-member';
 import { organisationTeamMembers } from '@zeity/database/organisation-team-member';
 import { users } from '@zeity/database/user';
@@ -49,6 +50,24 @@ export default defineHandler(async event => {
     throw createError({
       status: 403,
       message: 'Forbidden',
+    });
+  }
+
+  const team = await useDrizzle()
+    .select({ id: organisationTeams.id })
+    .from(organisationTeams)
+    .where(
+      and(
+        eq(organisationTeams.id, params.data.teamId),
+        eq(organisationTeams.organisationId, params.data.orgId),
+      ),
+    )
+    .limit(1)
+    .then(rows => rows[0]);
+  if (!team) {
+    throw createError({
+      status: 404,
+      message: 'Not Found',
     });
   }
 

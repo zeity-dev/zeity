@@ -1,7 +1,7 @@
 import { createError, defineHandler } from 'nuxt/server';
 import z from 'zod';
-import { requireUserSession } from '#imports';
-import { eq, useDrizzle } from '#server/utils/drizzle';
+import { requireAuthenticatedUserSession as requireUserSession } from '#server/utils/auth';
+import { and, eq, useDrizzle } from '#server/utils/drizzle';
 import { doesOrganisationExist } from '#server/utils/organisation';
 import { getSafeRouterParams } from '#server/utils/zod';
 import { organisationTeams } from '@zeity/database/organisation-team';
@@ -47,9 +47,21 @@ export default defineHandler(async event => {
       permissions: organisationTeams.permissions,
     })
     .from(organisationTeams)
-    .where(eq(organisationTeams.id, params.data.teamId))
+    .where(
+      and(
+        eq(organisationTeams.id, params.data.teamId),
+        eq(organisationTeams.organisationId, params.data.orgId),
+      ),
+    )
     .limit(1)
     .then(res => res[0]);
+
+  if (!team) {
+    throw createError({
+      status: 404,
+      message: 'Not Found',
+    });
+  }
 
   return team;
 });

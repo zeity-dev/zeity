@@ -1,14 +1,15 @@
 import { createError, defineHandler, readValidatedBody } from 'nuxt/server';
 import { z } from 'zod';
-import { requireUserSession } from '#imports';
+import { requireAuthenticatedUserSession as requireUserSession } from '#server/utils/auth';
 import { useDrizzle } from '#server/utils/drizzle';
 import { requireOrganisationSession } from '#server/utils/organisation-session';
 import { getSafeRouterParams } from '#server/utils/zod';
-import { eq } from '@zeity/database';
+import { and, eq } from '@zeity/database';
 import { projects } from '@zeity/database/project';
 import { PROJECT_STATUSES } from '@zeity/types';
 import { userIdBelongsToOrganisation } from '~~/server/utils/organisation-permission';
-import { doesProjectExist } from '~~/server/utils/project';
+import { findProjectById } from '~~/server/utils/project';
+import { belongsToOrganisation } from '#server/utils/organisation-policy';
 
 export default defineHandler(async event => {
   const session = await requireUserSession(event);
@@ -47,8 +48,8 @@ export default defineHandler(async event => {
     });
   }
 
-  const existing = await doesProjectExist(params.data.id);
-  if (!existing) {
+  const existing = await findProjectById(params.data.id);
+  if (!existing || !belongsToOrganisation(organisation.value, existing.organisationId)) {
     throw createError({
       status: 404,
       message: 'Not Found',
@@ -69,7 +70,7 @@ export default defineHandler(async event => {
   const result = await useDrizzle()
     .update(projects)
     .set(body.data)
-    .where(eq(projects.id, params.data.id))
+    .where(and(eq(projects.id, params.data.id), eq(projects.organisationId, organisation.value)))
     .returning()
     .then(res => res[0]);
 

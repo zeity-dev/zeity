@@ -1,10 +1,11 @@
 import { createError, defineHandler } from 'nuxt/server';
 import { z } from 'zod';
-import { requireUserSession } from '#imports';
+import { requireAuthenticatedUserSession as requireUserSession } from '#server/utils/auth';
 import { requireOrganisationSession } from '#server/utils/organisation-session';
 import { getSafeRouterParams } from '#server/utils/zod';
 import { userIdBelongsToOrganisation } from '~~/server/utils/organisation-permission';
 import { findProjectById } from '~~/server/utils/project';
+import { belongsToOrganisation } from '#server/utils/organisation-policy';
 
 export default defineHandler(async event => {
   const session = await requireUserSession(event);
@@ -25,7 +26,7 @@ export default defineHandler(async event => {
   }
 
   const result = await findProjectById(params.data.id);
-  if (!result) {
+  if (!result || !belongsToOrganisation(organisation.value, result.organisationId)) {
     throw createError({
       status: 404,
       message: 'Not Found',

@@ -1,6 +1,6 @@
 import { createError, defineEventHandler, getValidatedQuery } from 'nuxt/server';
 import { z } from 'zod';
-import { requireUserSession } from '#imports';
+import { requireAuthenticatedUserSession as requireUserSession } from '#server/utils/auth';
 import { asc, eq, sql } from '@zeity/database';
 import { organisations } from '@zeity/database/organisation';
 import { organisationMembers } from '@zeity/database/organisation-member';

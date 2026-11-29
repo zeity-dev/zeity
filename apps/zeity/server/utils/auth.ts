@@ -1,7 +1,21 @@
+import { type RequestEvent } from 'nuxt/server';
+import { hashPassword, requireUserSession, verifyPassword } from '#imports';
 import { eq } from '@zeity/database';
 import { type User, users } from '@zeity/database/user';
 import { userAccounts } from '@zeity/database/user-account';
 import { and, useDrizzle } from './drizzle';
+
+export function requireAuthenticatedUserSession(event: RequestEvent) {
+  return requireUserSession(event);
+}
+
+export function hashUserPassword(password: string) {
+  return hashPassword(password);
+}
+
+export function verifyUserPassword(hash: string, password: string) {
+  return verifyPassword(hash, password);
+}
 
 export function linkUserAccount(
   userId: string,

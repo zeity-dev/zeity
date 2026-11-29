@@ -1,6 +1,6 @@
 import { createError, defineHandler, readValidatedBody } from 'nuxt/server';
 import { z } from 'zod';
-import { requireUserSession } from '#imports';
+import { requireAuthenticatedUserSession as requireUserSession } from '#server/utils/auth';
 import { useDrizzle } from '#server/utils/drizzle';
 import { canUserUpdateOrganisationByOrgId } from '#server/utils/organisation-permission';
 import { getSafeRouterParams } from '#server/utils/zod';

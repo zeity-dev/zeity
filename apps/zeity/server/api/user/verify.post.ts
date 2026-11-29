@@ -1,6 +1,6 @@
 import { createError, defineHandler, readValidatedBody } from 'nuxt/server';
 import { z } from 'zod';
-import { requireUserSession } from '#imports';
+import { requireAuthenticatedUserSession as requireUserSession } from '#server/utils/auth';
 import { eq, useDrizzle } from '#server/utils/drizzle';
 import { users } from '@zeity/database/user';
 import { OTP_TYPE_EMAIL_VERIFICATION, deleteUsersOTPs } from '~~/server/utils/auth-otp';

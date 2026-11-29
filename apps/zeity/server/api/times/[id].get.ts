@@ -1,10 +1,11 @@
 import { createError, defineHandler } from 'nuxt/server';
 import { z } from 'zod';
-import { requireUserSession } from '#imports';
+import { requireAuthenticatedUserSession as requireUserSession } from '#server/utils/auth';
 import { getOrganisationMemberByUserId } from '#server/utils/organisation';
 import { requireOrganisationSession } from '#server/utils/organisation-session';
 import { getSafeRouterParams } from '#server/utils/zod';
 import { findTimeById } from '~~/server/utils/time';
+import { canAccessMemberOwnedResource } from '#server/utils/organisation-policy';
 
 export default defineHandler(async event => {
   const session = await requireUserSession(event);
@@ -38,8 +39,12 @@ export default defineHandler(async event => {
   ).then(member => member?.id);
 
   if (
-    result.organisationId !== organisation.value ||
-    result.organisationMemberId !== organisationMemberId
+    !canAccessMemberOwnedResource(
+      organisationMemberId,
+      organisation.value,
+      result.organisationMemberId,
+      result.organisationId,
+    )
   ) {
     throw createError({
       status: 403,

@@ -1,6 +1,10 @@
 import { createError, defineHandler, readValidatedBody, setResponseStatus } from 'nuxt/server';
 import z from 'zod';
-import { hashPassword, requireUserSession, verifyPassword } from '#imports';
+import {
+  hashUserPassword as hashPassword,
+  requireAuthenticatedUserSession as requireUserSession,
+  verifyUserPassword as verifyPassword,
+} from '#server/utils/auth';
 import { and, eq, useDrizzle } from '#server/utils/drizzle';
 import { userAccounts } from '@zeity/database/user-account';
 import { PASSWORD_PROVIDER_ID } from '~~/server/utils/auth-providers';

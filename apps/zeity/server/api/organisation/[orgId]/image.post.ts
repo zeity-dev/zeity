@@ -1,7 +1,7 @@
 import { createError, defineHandler } from 'nuxt/server';
 import sharp from 'sharp';
 import { z } from 'zod';
-import { requireUserSession } from '#imports';
+import { requireAuthenticatedUserSession as requireUserSession } from '#server/utils/auth';
 import { useDrizzle } from '#server/utils/drizzle';
 import { getSafeRouterParams } from '#server/utils/zod';
 import { eq } from '@zeity/database';

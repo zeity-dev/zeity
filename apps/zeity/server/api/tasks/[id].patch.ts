@@ -1,6 +1,6 @@
 import { createError, defineHandler, readValidatedBody } from 'nuxt/server';
 import { z } from 'zod';
-import { requireUserSession } from '#imports';
+import { requireAuthenticatedUserSession as requireUserSession } from '#server/utils/auth';
 import { useDrizzle } from '#server/utils/drizzle';
 import { requireOrganisationSession } from '#server/utils/organisation-session';
 import { doesTasksBelongToOrganisation } from '#server/utils/task';
@@ -10,6 +10,7 @@ import { tasks } from '@zeity/database/task';
 import { TASK_RECURRENCE_FREQUENCIES } from '@zeity/types';
 import { canUserUpdateOrganisationByOrgId } from '~~/server/utils/organisation-permission';
 import { doesTaskExist } from '~~/server/utils/task';
+import { doesProjectsBelongsToOrganisation } from '~~/server/utils/project';
 
 export default defineHandler(async event => {
   const session = await requireUserSession(event);
@@ -51,6 +52,16 @@ export default defineHandler(async event => {
       data: body.error,
       status: 400,
       message: 'Invalid request body',
+    });
+  }
+
+  if (
+    body.data.projectId &&
+    !(await doesProjectsBelongsToOrganisation(body.data.projectId, organisation.value))
+  ) {
+    throw createError({
+      status: 403,
+      message: 'Forbidden',
     });
   }
 

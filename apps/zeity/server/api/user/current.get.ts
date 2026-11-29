@@ -1,5 +1,5 @@
 import { createError, defineHandler } from 'nuxt/server';
-import { requireUserSession } from '#imports';
+import { requireAuthenticatedUserSession as requireUserSession } from '#server/utils/auth';
 import { useDrizzle } from '#server/utils/drizzle';
 import { asc, eq } from '@zeity/database';
 import { organisations } from '@zeity/database/organisation';

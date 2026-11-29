@@ -1,6 +1,6 @@
 import { createError, defineHandler } from 'nuxt/server';
 import z from 'zod';
-import { requireUserSession } from '#imports';
+import { requireAuthenticatedUserSession as requireUserSession } from '#server/utils/auth';
 import { doesOrganisationExist } from '#server/utils/organisation';
 import { canUserUpdateOrganisationByOrgId } from '#server/utils/organisation-permission';
 import { getSafeRouterParams } from '#server/utils/zod';

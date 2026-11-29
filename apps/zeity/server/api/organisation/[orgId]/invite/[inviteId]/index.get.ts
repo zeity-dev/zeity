@@ -1,9 +1,9 @@
 import { createError, defineHandler, getValidatedQuery } from 'nuxt/server';
 import { z } from 'zod';
-import { requireUserSession } from '#imports';
+import { requireAuthenticatedUserSession as requireUserSession } from '#server/utils/auth';
 import { useDrizzle } from '#server/utils/drizzle';
 import { getSafeRouterParams } from '#server/utils/zod';
-import { asc, eq } from '@zeity/database';
+import { and, eq } from '@zeity/database';
 import { organisationInvites } from '@zeity/database/organisation-invite';
 import { canUserUpdateOrganisationByOrgId } from '~~/server/utils/organisation-permission';
 
@@ -49,9 +49,21 @@ export default defineHandler(async event => {
   const result = await useDrizzle()
     .select()
     .from(organisationInvites)
-    .where(eq(organisationInvites.organisationId, params.data.orgId))
+    .where(
+      and(
+        eq(organisationInvites.id, params.data.inviteId),
+        eq(organisationInvites.organisationId, params.data.orgId),
+      ),
+    )
     .limit(1)
-    .orderBy(asc(organisationInvites.createdAt));
+    .then(rows => rows[0]);
+
+  if (!result) {
+    throw createError({
+      status: 404,
+      message: 'Not Found',
+    });
+  }
 
   return result;
 });

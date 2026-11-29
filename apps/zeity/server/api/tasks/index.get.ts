@@ -1,7 +1,7 @@
 import { endOfDay, startOfDay } from 'date-fns';
 import { createError, defineHandler, getValidatedQuery } from 'nuxt/server';
 import { z } from 'zod';
-import { requireUserSession } from '#imports';
+import { requireAuthenticatedUserSession as requireUserSession } from '#server/utils/auth';
 import { useDrizzle } from '#server/utils/drizzle';
 import { getOrganisationMemberByUserId } from '#server/utils/organisation';
 import { requireOrganisationSession } from '#server/utils/organisation-session';
@@ -28,7 +28,10 @@ import {
   TASK_RECURRENCE_ONCE,
   TASK_RECURRENCE_WEEKLY,
 } from '@zeity/types/task';
-import { isPrivilegedOrganisationMember } from '~~/server/utils/organisation-permission';
+import {
+  canFilterOrganisationMemberTasks,
+  isOrganisationMemberPrivileged,
+} from '#server/utils/organisation-policy';
 import { coerceArray } from '~~/server/utils/zod';
 
 export default defineHandler(async event => {
@@ -73,22 +76,19 @@ export default defineHandler(async event => {
     });
   }
 
-  const isPrivileged = isPrivilegedOrganisationMember(organisationMember);
+  const isPrivileged = isOrganisationMemberPrivileged(organisationMember);
+
+  if (!canFilterOrganisationMemberTasks(organisationMember, query.data.assignedTo)) {
+    throw createError({
+      status: 403,
+      message: 'Forbidden',
+    });
+  }
 
   // Determine which member IDs to filter by
   let filterMemberIds: string[] = [];
 
   if (query.data.assignedTo) {
-    if (!isPrivileged) {
-      // Non-privileged users can only filter their own assignments
-      if (!query.data.assignedTo.every(id => id === organisationMember.id)) {
-        throw createError({
-          status: 403,
-          message: 'Forbidden',
-        });
-      }
-    }
-
     filterMemberIds = query.data.assignedTo;
   } else if (!isPrivileged) {
     // If no specific filter is provided, non-privileged users can only see their own assignments

@@ -1,6 +1,6 @@
 import { createError, defineHandler, getValidatedQuery } from 'nuxt/server';
 import { z } from 'zod';
-import { requireUserSession } from '#imports';
+import { requireAuthenticatedUserSession as requireUserSession } from '#server/utils/auth';
 import { and, useDrizzle } from '#server/utils/drizzle';
 import { requireOrganisationSession } from '#server/utils/organisation-session';
 import { desc, eq, ilike, inArray } from '@zeity/database';

@@ -1,10 +1,11 @@
 import { createError, defineHandler, readValidatedBody } from 'nuxt/server';
 import { z } from 'zod';
-import { requireUserSession } from '#imports';
+import { requireAuthenticatedUserSession as requireUserSession } from '#server/utils/auth';
 import { useDrizzle } from '#server/utils/drizzle';
 import { canUserUpdateOrganisationByOrgId } from '#server/utils/organisation-permission';
 import { getSafeRouterParams } from '#server/utils/zod';
 import { and, eq, inArray } from '@zeity/database';
+import { organisationTeams } from '@zeity/database/organisation-team';
 import { organisationTeamMembers } from '@zeity/database/organisation-team-member';
 
 export default defineHandler(async event => {
@@ -46,14 +47,34 @@ export default defineHandler(async event => {
     });
   }
 
-  await useDrizzle()
-    .delete(organisationTeamMembers)
-    .where(
-      and(
-        eq(organisationTeamMembers.teamId, params.data.teamId),
-        inArray(organisationTeamMembers.memberId, body.data.memberIds),
-      ),
-    );
+  await useDrizzle().transaction(async tx => {
+    const team = await tx
+      .select({ id: organisationTeams.id })
+      .from(organisationTeams)
+      .where(
+        and(
+          eq(organisationTeams.id, params.data.teamId),
+          eq(organisationTeams.organisationId, params.data.orgId),
+        ),
+      )
+      .limit(1)
+      .then(rows => rows[0]);
+    if (!team) {
+      throw createError({
+        status: 404,
+        message: 'Not Found',
+      });
+    }
+
+    await tx
+      .delete(organisationTeamMembers)
+      .where(
+        and(
+          eq(organisationTeamMembers.teamId, params.data.teamId),
+          inArray(organisationTeamMembers.memberId, body.data.memberIds),
+        ),
+      );
+  });
 
   return new Response(null, { status: 204 });
 });

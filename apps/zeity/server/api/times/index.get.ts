@@ -1,8 +1,9 @@
 import { createError, defineHandler, getValidatedQuery } from 'nuxt/server';
 import { z } from 'zod';
-import { requireUserSession } from '#imports';
+import { requireAuthenticatedUserSession as requireUserSession } from '#server/utils/auth';
 import { gte, lte, useDrizzle } from '#server/utils/drizzle';
 import { getOrganisationMemberByUserId } from '#server/utils/organisation';
+import { canFilterOrganisationMembersTimes } from '#server/utils/organisation-policy';
 import { requireOrganisationSession } from '#server/utils/organisation-session';
 import { and, desc, eq, inArray } from '@zeity/database';
 import { times } from '@zeity/database/time';
@@ -38,6 +39,24 @@ export default defineHandler(async event => {
 
   const whereStatements = [eq(times.organisationId, organisation.value)];
 
+  const organisationMember = await getOrganisationMemberByUserId(
+    organisation.value,
+    session.user.id,
+  );
+  if (!organisationMember) {
+    throw createError({
+      status: 403,
+      message: 'Forbidden',
+    });
+  }
+
+  if (!canFilterOrganisationMembersTimes(organisationMember, query.data.organisationMemberId)) {
+    throw createError({
+      status: 403,
+      message: 'Forbidden',
+    });
+  }
+
   if (query.data.organisationMemberId) {
     const organisationMemberIds = await getOrganisationMembersByMemberIds(
       organisation.value,
@@ -54,18 +73,6 @@ export default defineHandler(async event => {
 
     whereStatements.push(inArray(times.organisationMemberId, organisationMemberIds));
   } else {
-    const organisationMember = await getOrganisationMemberByUserId(
-      organisation.value,
-      session.user.id,
-    );
-
-    if (!organisationMember) {
-      throw createError({
-        status: 403,
-        message: 'Forbidden',
-      });
-    }
-
     // if the user is not a privileged member, they can only see their own times
     if (!isPrivilegedOrganisationMember(organisationMember)) {
       whereStatements.push(eq(times.organisationMemberId, organisationMember.id));
