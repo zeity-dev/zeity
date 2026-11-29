@@ -210,7 +210,9 @@ watch([dateFilter, projectFilters, filteredMemberIds], async ([dateRange, projec
         <h2>{{ $t('reports.summary') }}</h2>
       </template>
 
-      <TimeDurationFlowing v-model="timeSum" class="flex justify-center text-xl font-mono" />
+      <div :data-duration="timeSum" data-testid="report-summary-duration">
+        <TimeDurationFlowing v-model="timeSum" class="flex justify-center text-xl font-mono" />
+      </div>
     </UCard>
 
     <UCard as="section">

@@ -163,7 +163,13 @@ async function generateXLSXReport(data: EnhancedTime[]) {
         icon="i-lucide-download"
         @click="downloadReport(format)"
       />
-      <USelect v-model="format" :items="formatOptions" value-key="value" class="w-24" />
+      <USelect
+        v-model="format"
+        :items="formatOptions"
+        value-key="value"
+        class="w-24"
+        data-testid="report-format"
+      />
     </UFieldGroup>
   </div>
 </template>
