@@ -41,8 +41,8 @@ jobs:
           docker compose logs postgres
           exit 1
 
-      - name: Initialize storage
-        run: docker compose up storage-init
+      # - name: Initialize storage
+      #   run: docker compose up storage-init
 
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --with-deps chromium-headless-shell
