@@ -110,6 +110,7 @@ function rejectInvite(inviteId: string) {
                     icon="i-lucide-check"
                     color="primary"
                     variant="subtle"
+                    :aria-label="`${$t('organisations.join.accept')}: ${invite.organisation?.name}`"
                     @click="acceptInvite(invite.id)"
                   />
                 </UTooltip>
@@ -118,6 +119,7 @@ function rejectInvite(inviteId: string) {
                     icon="i-lucide-x"
                     color="neutral"
                     variant="subtle"
+                    :aria-label="`${$t('organisations.join.reject')}: ${invite.organisation?.name}`"
                     @click="rejectInvite(invite.id)"
                   />
                 </UTooltip>

@@ -103,6 +103,7 @@ function rejectRequest(requestId: string) {
                   icon="i-lucide-check"
                   color="primary"
                   variant="subtle"
+                  :aria-label="`${$t('organisations.join.accept')}: ${request.user?.name}`"
                   @click="acceptRequest(request.id)"
                 />
               </UTooltip>
@@ -111,6 +112,7 @@ function rejectRequest(requestId: string) {
                   icon="i-lucide-x"
                   color="neutral"
                   variant="subtle"
+                  :aria-label="`${$t('organisations.join.reject')}: ${request.user?.name}`"
                   @click="rejectRequest(request.id)"
                 />
               </UTooltip>
