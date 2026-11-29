@@ -11,6 +11,7 @@
     "lint": "oxlint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest",
+    "migrate": "drizzle-kit migrate",
     "generate:migration": "drizzle-kit generate"
   },
   "dependencies": {
