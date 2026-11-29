@@ -51,6 +51,7 @@ jobs:
         env:
           CI: true
           ZEITY_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/zeity
+          MIGRATIONS_PATH: ${{ github.workspace }}/libs/database/migrations
           ZEITY_MAILER_SMTP_HOST: localhost
           ZEITY_MAILER_SMTP_PORT: 1025
           ZEITY_S3_END_POINT: http://localhost:9000

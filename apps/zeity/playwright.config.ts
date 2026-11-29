@@ -9,6 +9,7 @@ export default defineConfig<ConfigOptions>({
   reporter: 'html',
   timeout: 120_000,
   use: {
+    video: process.env.CI ? 'off' : 'on',
     nuxt: {
       rootDir: fileURLToPath(new URL('.', import.meta.url)),
     },
