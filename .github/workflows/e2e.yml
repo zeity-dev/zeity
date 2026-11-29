@@ -1,0 +1,75 @@
+name: E2E
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: none
+
+concurrency:
+  group: e2e-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Start test infrastructure
+        run: docker compose up -d postgres storage maildev
+
+      - name: Wait for PostgreSQL
+        run: |
+          for attempt in {1..30}; do
+            if docker compose exec -T postgres pg_isready -U postgres -d zeity; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose logs postgres
+          exit 1
+
+      - name: Initialize storage
+        run: docker compose up storage-init
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium-headless-shell
+
+      - name: Run E2E tests
+        env:
+          CI: true
+          ZEITY_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/zeity
+          ZEITY_MAILER_SMTP_HOST: localhost
+          ZEITY_MAILER_SMTP_PORT: 1025
+          ZEITY_S3_END_POINT: http://localhost:9000
+          ZEITY_S3_ACCESSKEY: storage
+          ZEITY_S3_SECRETKEY: storage123
+          ZEITY_S3_BUCKET: zeity
+        run: pnpm --dir apps/zeity run e2e
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            apps/zeity/playwright-report
+            apps/zeity/test-results
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Stop test infrastructure
+        if: always()
+        run: docker compose down -v
