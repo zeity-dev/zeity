@@ -55,6 +55,7 @@ jobs:
       - name: Run E2E tests
         env:
           CI: true
+          ZEITY_APP_SECRET: e2e-test-app-secret-at-least-32-characters
           ZEITY_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/zeity
           MIGRATIONS_PATH: ${{ github.workspace }}/libs/database/migrations
           ZEITY_MAILER_SMTP_HOST: localhost
