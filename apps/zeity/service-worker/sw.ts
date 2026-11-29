@@ -15,7 +15,7 @@ import { NetworkFirst } from '@vite-pwa/workbox-swkit/strategies';
 declare let self: ServiceWorkerGlobalScope;
 
 // self.__WB_MANIFEST is the default injection point
-precacheAndRoute(self.__WB_MANIFEST, {
+precacheAndRoute(self['__WB_MANIFEST'], {
   ignoreURLParametersMatching: [/.*/],
 });
 
@@ -25,11 +25,11 @@ cleanupOutdatedCaches();
 let allowlist: RegExp[] | undefined;
 let denylist: RegExp[] | undefined;
 // in dev mode, we disable precaching to avoid caching issues
-if (import.meta.env.DEV) {
+if (import.meta.env.DEV && !import.meta.env.TEST) {
   allowlist = [/^\/$/];
 }
 
-if (import.meta.env.PROD) {
+if (import.meta.env.PROD || import.meta.env.TEST) {
   const api = /^\/api\//;
   denylist = [api, /^\/auth\/.+/];
 
@@ -59,7 +59,10 @@ if (import.meta.env.PROD) {
           if (state?.noRedirect) return state.noRedirect;
 
           console.log(`[SW] handlerDidError ${request.url}, ${state ? JSON.stringify(state) : ''}`);
-          return error && 'name' in error && error.name === 'no-response'
+          return request.destination === 'document' &&
+            error &&
+            'name' in error &&
+            error.name === 'no-response'
             ? Response.redirect('/offline', 302)
             : undefined;
         },

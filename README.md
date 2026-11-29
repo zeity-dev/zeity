@@ -49,7 +49,7 @@ Zeity is a monorepo built with the following structure:
 
 ### Prerequisites
 
-- Node.js 24+ 
+- Node.js 24+
 - pnpm
 - PostgreSQL 16+
 - Docker and Docker Compose (optional)
@@ -57,24 +57,37 @@ Zeity is a monorepo built with the following structure:
 ### Installation
 
 1. **Clone the repository**:
+
    ```sh
    git clone https://github.com/zeity-dev/zeity.git
    cd zeity
    ```
 
 2. **Install dependencies**:
+
    ```sh
    pnpm install
    ```
 
-3. **Configure environment variables**:
+3. **Install the Playwright browser for E2E tests**:
+   Playwright browser binaries are not included in the pnpm dependency install and
+   must match the Playwright version in the lockfile. Re-run this after upgrading
+   Playwright:
+
+   ```sh
+   pnpm exec playwright install chromium-headless-shell
+   ```
+
+4. **Configure environment variables**:
    Copy the example environment file and configure it:
+
    ```sh
    cp apps/zeity/.env.example apps/zeity/.env
    ```
+
    See [Environment Variables](#environment-variables) section below.
 
-4. **Run database migrations**:
+5. **Run database migrations**:
    ```sh
    pnpm --filter ./apps/zeity run db:migrate
    ```
@@ -82,6 +95,7 @@ Zeity is a monorepo built with the following structure:
 ### Running the Application
 
 **Development mode**:
+
 ```sh
 pnpm dev                # Start all apps
 pnpm start:zeity        # Start only the main app
@@ -89,6 +103,7 @@ pnpm start:docs         # Start only the docs
 ```
 
 **Production build**:
+
 ```sh
 pnpm build
 ```
@@ -98,7 +113,13 @@ pnpm build
 ```sh
 pnpm lint               # Lint all projects
 pnpm test               # Run tests
+pnpm --dir apps/zeity run e2e # Run Playwright E2E tests
 ```
+
+If Playwright reports `Executable doesn't exist at .../chromium_headless_shell-...`,
+install the matching binary with the command from the installation steps. On Linux
+CI hosts, use `pnpm exec playwright install --with-deps chromium-headless-shell` to install
+the browser and required system libraries.
 
 ## 🐳 Running via Docker
 
@@ -109,16 +130,19 @@ Zeity can be run using the official Docker image.
 The provided `docker-compose.yml` is preconfigured to use the image `ghcr.io/zeity-dev/zeity:latest`.
 
 **Start the application**:
+
 ```sh
 docker compose up -d
 ```
 
 **Stop the application**:
+
 ```sh
 docker compose down
 ```
 
 **View logs**:
+
 ```sh
 docker compose logs -f
 ```

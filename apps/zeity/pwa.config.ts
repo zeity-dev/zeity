@@ -44,6 +44,9 @@ export default definePwaConfig({
   buildSW: {
     swSrc: '~~/service-worker/sw.ts',
     globPatterns: ['**/*.{js,css,html,png,svg,webp,ico}'],
+    define: {
+      'import.meta.env.TEST': JSON.stringify(process.env.NODE_ENV === 'test'),
+    },
   },
   experimental: {
     enableWorkboxPayloadQueryParams: true,

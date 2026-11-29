@@ -88,6 +88,10 @@ From the root directory:
 # Install dependencies
 pnpm install
 
+# Install the Chromium binary used by the Playwright E2E tests.
+# Playwright browsers are not part of pnpm dependencies and may be removed after upgrades.
+pnpm exec playwright install chromium-headless-shell
+
 # Start development server
 pnpm start:zeity
 ```
@@ -111,6 +115,22 @@ pnpm lint               # Lint code
 pnpm lint --fix         # Fix linting issues
 pnpm test               # Run tests
 pnpm test --watch       # Run tests in watch mode
+```
+
+### End-to-End Tests
+
+The E2E tests use Playwright with Chromium Headless Shell. After a fresh clone or a
+Playwright update, install the browser matching the version in `pnpm-lock.yaml`:
+
+```bash
+pnpm exec playwright install chromium-headless-shell
+pnpm --dir apps/zeity run e2e
+```
+
+On a new Linux CI host, install the required system dependencies as well:
+
+```bash
+pnpm exec playwright install --with-deps chromium-headless-shell
 ```
 
 ### Key Technologies

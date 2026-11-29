@@ -31,7 +31,6 @@ export default defineNuxtConfig({
   ],
   $test: {
     pwa: {
-      disable: true,
       pwaAssets: {
         disabled: true,
       },
