@@ -8,14 +8,20 @@ import type { BrowserContext, Page } from '@playwright/test';
 const password = 'ReportPermissionTests123!';
 const hour = 60 * 60 * 1000;
 const contexts: BrowserContext[] = [];
-let ownerContext: BrowserContext | undefined;
-let organisationId = '';
+const organisations: Array<{
+  id: string;
+  owner: BrowserContext;
+}> = [];
 
 async function register(context: BrowserContext, name: string, email: string) {
   const response = await context.request.post('/api/auth/register', {
     data: { name, email, password },
   });
+  if (response.status() !== 201) {
+    await context.close();
+  }
   expect(response.status()).toBe(201);
+  contexts.push(context);
 }
 
 async function selectOrganisation(context: BrowserContext, baseURL: string, orgId: string) {
@@ -107,16 +113,23 @@ test.describe('Report permissions', () => {
   test.describe.configure({ mode: 'serial' });
 
   test.afterAll(async () => {
-    if (organisationId && ownerContext) {
-      const response = await ownerContext.request.delete(`/api/organisation/${organisationId}`);
-      expect(response.status()).toBe(204);
-    }
+    const deletionResponses = await Promise.all(
+      organisations.map(organisation =>
+        organisation.owner.request.delete(`/api/organisation/${organisation.id}`),
+      ),
+    );
+    expect(deletionResponses.map(response => response.status())).toEqual(
+      organisations.map(() => 204),
+    );
 
     await Promise.all(
       contexts.map(async context => {
-        const response = await context.request.delete('/api/user/current');
-        expect(response.status()).toBe(204);
-        await context.close();
+        try {
+          const response = await context.request.delete('/api/user/current');
+          expect(response.status()).toBe(204);
+        } finally {
+          await context.close();
+        }
       }),
     );
   });
@@ -128,6 +141,7 @@ test.describe('Report permissions', () => {
     const baseURL = new URL((await request.get('/')).url()).origin;
     const runId = randomUUID();
     const organisationName = `Report Permissions ${runId}`;
+    let organisationId = '';
     const users = {
       owner: {
         email: `report-owner-${runId}@example.com`,
@@ -146,7 +160,7 @@ test.describe('Report permissions', () => {
       },
     } as const;
 
-    ownerContext = await browser.newContext({
+    const ownerContext = await browser.newContext({
       baseURL,
       recordVideo: process.env.CI
         ? undefined
@@ -174,7 +188,6 @@ test.describe('Report permissions', () => {
           },
     });
     const owner = ownerContext;
-    contexts.push(ownerContext, adminContext, memberContext);
 
     await test.step('creates one organisation with owner, admin and member roles', async () => {
       await Promise.all([
@@ -188,6 +201,7 @@ test.describe('Report permissions', () => {
       });
       expect(organisationResponse.status()).toBe(200);
       organisationId = (await organisationResponse.json()).id;
+      organisations.push({ id: organisationId, owner });
 
       const inviteResponses = await Promise.all(
         [users.admin.email, users.member.email].map(email =>

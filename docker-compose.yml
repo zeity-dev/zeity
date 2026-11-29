@@ -22,14 +22,13 @@ services:
       - storage-data:/data
 
   storage-init:
-    image: minio/mc
-    restart: "no"
+    image: quay.io/minio/mc
+    restart: 'no'
     depends_on:
       - storage
     entrypoint: >
       sh -c "
-        sleep 10 &&
-        mc alias set local http://storage:9000 storage storage123 &&
+        until mc alias set local http://storage:9000 storage storage123; do sleep 2; done &&
         mc mb local/zeity --ignore-existing
       "
 

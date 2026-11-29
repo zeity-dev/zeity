@@ -4,4 +4,7 @@ export default defineConfig({
   dialect: 'postgresql',
   schema: './src/schema.ts',
   out: './migrations',
+  dbCredentials: process.env.ZEITY_DATABASE_URL
+    ? { url: process.env.ZEITY_DATABASE_URL }
+    : undefined,
 });
