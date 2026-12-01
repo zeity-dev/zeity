@@ -14,7 +14,7 @@ trustPolicyExclude:
 catalogs:
   default:
     # Production Dependencies - Framework, UI, Utilities
-    nuxt: "^4.7.0"
+    nuxt: "^4.7.1"
     vue: "^3.5.46"
     "@nuxt/ui": "^4.13.1"
     "@nuxt/image": "^2.2.1"
@@ -39,7 +39,7 @@ catalogs:
     "@types/node": "^26.6.11"
     "@nuxt/hints": "^1.1.6"
     nuxt-security: "^2.7.0"
-    "@iconify-json/lucide": "^1.2.161"
+    "@iconify-json/lucide": "^1.2.162"
     "@iconify-json/ri": "^1.2.10"
     drizzle-kit: "^0.31.11"
 
