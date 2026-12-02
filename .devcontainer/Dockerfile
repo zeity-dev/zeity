@@ -1,4 +1,4 @@
-FROM node:26.13.1
+FROM node:26.14.0
 
 RUN apt-get update && \
     apt-get install --no-install-recommends -y \
