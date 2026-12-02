@@ -27,13 +27,13 @@
     "@vitest/coverage-v8": "^5.1.1",
     "eslint-plugin-regexp": "^3.3.3",
     "knip": "^6.49.0",
-    "oxfmt": "^0.80.0",
-    "oxlint": "^1.95.0",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.1"
   },
   "resolutions": {
     "zod": "^4.6.7"
   },
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.25.1"
 }
