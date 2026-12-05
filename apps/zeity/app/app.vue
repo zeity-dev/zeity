@@ -10,7 +10,6 @@ import {
   NuxtPwaManifest,
   UApp,
 } from '#components';
-import { useAuth } from '~/composables/auth';
 import { useSettings } from '~/composables/settings';
 import { useProjectStore } from '~/stores/projectStore';
 import { useTimerStore } from '~/stores/timerStore';
@@ -41,9 +40,6 @@ useHead({
   title: useRuntimeConfig().public.appName,
   link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
 });
-
-const auth = useAuth();
-auth.startSessionKeepAlive();
 </script>
 
 <template>

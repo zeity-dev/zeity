@@ -1,4 +1,4 @@
-import { nextTick, ref, type Ref } from 'vue';
+import { ref } from 'vue';
 import { mockNuxtImport } from '@nuxt/test-utils/runtime';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useAuth } from '~/composables/auth';
@@ -14,16 +14,6 @@ const { useUserSessionMock } = vi.hoisted(() => ({
 const fetchMock = vi.hoisted(() => vi.fn());
 const navigateToMock = vi.hoisted(() => vi.fn());
 const addToastMock = vi.hoisted(() => vi.fn());
-const useIntervalFnMock = vi.hoisted(() => vi.fn());
-const useDocumentVisibilityMock = vi.hoisted(() => vi.fn());
-const useOnlineMock = vi.hoisted(() => vi.fn());
-
-vi.mock('@vueuse/core', () => ({
-  useIntervalFn: useIntervalFnMock,
-  useDocumentVisibility: useDocumentVisibilityMock,
-  useOnline: useOnlineMock,
-}));
-
 mockNuxtImport('useUserSession', () => useUserSessionMock);
 mockNuxtImport('useToast', () => () => ({ add: addToastMock }));
 mockNuxtImport('useOrganisation', () => () => ({
@@ -66,8 +56,8 @@ describe('auth composable', () => {
       await useAuth().refresh();
 
       expect(addToastMock).toHaveBeenCalledWith({
-        title: 'auth.expired.title',
-        description: 'auth.expired.description',
+        title: 'Session expired',
+        description: 'Your session has expired. Please log in again to continue.',
         color: 'warning',
         icon: 'i-lucide-alert-triangle',
       });
@@ -98,71 +88,6 @@ describe('auth composable', () => {
 
       expect(sessionClearMock).toHaveBeenCalled();
       expect(navigateToMock).toHaveBeenCalledWith('/auth');
-    });
-  });
-
-  describe('startSessionKeepAlive', () => {
-    let visibilityRef: Ref<DocumentVisibilityState>;
-    let onlineRef: Ref<boolean>;
-    let intervalFn: () => void;
-
-    beforeEach(() => {
-      visibilityRef = ref<DocumentVisibilityState>('visible');
-      onlineRef = ref(true);
-      useDocumentVisibilityMock.mockReturnValue(visibilityRef);
-      useOnlineMock.mockReturnValue(onlineRef);
-      fetchMock.mockResolvedValue(null);
-      useIntervalFnMock.mockImplementation((fn: () => void) => {
-        intervalFn = fn;
-      });
-    });
-
-    it('should refresh when visibility becomes visible and online', async () => {
-      visibilityRef.value = 'hidden';
-      useAuth().startSessionKeepAlive();
-
-      visibilityRef.value = 'visible';
-      await nextTick();
-
-      expect(fetchMock).toHaveBeenCalledWith('/api/_auth/refresh');
-    });
-
-    it('should not refresh when visibility becomes visible but offline', async () => {
-      onlineRef.value = false;
-      visibilityRef.value = 'hidden';
-      useAuth().startSessionKeepAlive();
-
-      visibilityRef.value = 'visible';
-      await nextTick();
-
-      expect(fetchMock).not.toHaveBeenCalled();
-    });
-
-    it('should refresh on interval when online and logged in', async () => {
-      useAuth().startSessionKeepAlive();
-      await intervalFn();
-
-      expect(fetchMock).toHaveBeenCalledWith('/api/_auth/refresh');
-    });
-
-    it('should not refresh on interval when offline', async () => {
-      onlineRef.value = false;
-      useAuth().startSessionKeepAlive();
-      await intervalFn();
-
-      expect(fetchMock).not.toHaveBeenCalled();
-    });
-
-    it('should not refresh on interval when logged out', async () => {
-      useUserSessionMock.mockImplementation(() => ({
-        loggedIn: ref(false),
-        clear: vi.fn(),
-        fetch: vi.fn(),
-      }));
-      useAuth().startSessionKeepAlive();
-      await intervalFn();
-
-      expect(fetchMock).not.toHaveBeenCalled();
     });
   });
 });
