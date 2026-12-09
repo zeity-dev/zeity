@@ -136,9 +136,9 @@ describe('Auth Page', () => {
       const items = tabs.props('items');
 
       expect(items).toEqual([
-        { label: 'auth.login.title', slot: 'login', value: 'login', icon: 'i-lucide-log-in' },
+        { label: 'Login', slot: 'login', value: 'login', icon: 'i-lucide-log-in' },
         {
-          label: 'auth.register.title',
+          label: 'Register',
           slot: 'register',
           value: 'register',
           icon: 'i-lucide-user-plus',
@@ -339,8 +339,7 @@ describe('Auth Page', () => {
       await flushPromises();
 
       expect(addToastMock).toHaveBeenCalledWith({
-        title: 'auth.login.error',
-        description: undefined,
+        title: 'Login failed',
         color: 'error',
       });
     });

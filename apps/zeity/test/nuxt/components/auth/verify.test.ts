@@ -35,14 +35,14 @@ describe('Verify Component', () => {
 
       const submitButton = wrapper.find('button[type="submit"]');
       expect(submitButton.isVisible()).toBe(true);
-      expect(submitButton.text()).toContain('user.verify');
+      expect(submitButton.text()).toContain('Verify');
     });
 
     it('should render resend verification button', async () => {
       const wrapper = await mountSuspended(VerifyComponent, { attachTo: document.body });
 
       const buttons = wrapper.findAll('button');
-      const resendButton = buttons.find(btn => btn.text().includes('user.resendVerification'));
+      const resendButton = buttons.find(btn => btn.text().includes('Resend Verification code'));
       expect(resendButton?.isVisible()).toBe(true);
     });
   });
@@ -70,7 +70,7 @@ describe('Verify Component', () => {
 
       expect(addToastMock).toHaveBeenCalledWith({
         color: 'success',
-        title: 'user.verificationSuccess',
+        title: 'Email verified successfully',
       });
     });
 
@@ -119,7 +119,7 @@ describe('Verify Component', () => {
 
       expect(addToastMock).toHaveBeenCalledWith({
         color: 'error',
-        title: 'user.verificationError',
+        title: 'Error verifying email',
       });
     });
 
@@ -183,7 +183,7 @@ describe('Verify Component', () => {
 
       // Click resend button
       const buttons = wrapper.findAll('button');
-      const resendButton = buttons.find(btn => btn.text().includes('user.resendVerification'));
+      const resendButton = buttons.find(btn => btn.text().includes('Resend Verification code'));
       await resendButton?.trigger('click');
 
       // Wait for async operations
@@ -191,7 +191,7 @@ describe('Verify Component', () => {
 
       expect(addToastMock).toHaveBeenCalledWith({
         color: 'success',
-        title: 'user.resendVerificationSuccess',
+        title: 'Verification code resent successfully',
       });
     });
 
@@ -204,7 +204,7 @@ describe('Verify Component', () => {
 
       // Click resend button
       const buttons = wrapper.findAll('button');
-      const resendButton = buttons.find(btn => btn.text().includes('user.resendVerification'));
+      const resendButton = buttons.find(btn => btn.text().includes('Resend Verification code'));
       await resendButton?.trigger('click');
 
       // Wait for async operations
@@ -212,7 +212,7 @@ describe('Verify Component', () => {
 
       expect(addToastMock).toHaveBeenCalledWith({
         color: 'error',
-        title: 'user.resendVerificationError',
+        title: 'Error resending verification code',
       });
     });
 
@@ -225,7 +225,7 @@ describe('Verify Component', () => {
 
       // Click resend button
       const buttons = wrapper.findAll('button');
-      const resendButton = buttons.find(btn => btn.text().includes('user.resendVerification'));
+      const resendButton = buttons.find(btn => btn.text().includes('Resend Verification code'));
       await resendButton?.trigger('click');
 
       // Wait for async operations
@@ -343,7 +343,7 @@ describe('Verify Component', () => {
 
       // Click resend button
       const buttons = wrapper.findAll('button');
-      const resendButton = buttons.find(btn => btn.text().includes('user.resendVerification'));
+      const resendButton = buttons.find(btn => btn.text().includes('Resend Verification code'));
       await resendButton?.trigger('click');
 
       // Wait for async operations

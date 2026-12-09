@@ -183,7 +183,7 @@ describe('Register Component', () => {
       await flushPromises();
 
       expect(addToastMock).toHaveBeenCalledWith({
-        title: 'auth.register.success',
+        title: 'Registered successfully',
         color: 'success',
       });
     });
@@ -216,7 +216,7 @@ describe('Register Component', () => {
       await flushPromises();
 
       expect(addToastMock).toHaveBeenCalledWith({
-        title: 'auth.register.userExists',
+        title: 'User already exists',
         color: 'error',
       });
     });
@@ -246,7 +246,7 @@ describe('Register Component', () => {
       await flushPromises();
 
       expect(addToastMock).toHaveBeenCalledWith({
-        title: 'auth.register.error',
+        title: 'Registration failed',
         color: 'error',
       });
     });

@@ -210,8 +210,8 @@ describe('Join Organisation Page', () => {
 
       expect(addToastMock).toHaveBeenCalledWith({
         color: 'error',
-        description: 'organisations.join.request.error',
-        title: 'common.error',
+        description: 'Error sending join request',
+        title: 'Error',
       });
       expect(navigateToMock).not.toHaveBeenCalled();
     });

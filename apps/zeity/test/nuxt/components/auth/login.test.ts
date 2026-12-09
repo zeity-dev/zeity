@@ -159,7 +159,7 @@ describe('Login Component', () => {
       await flushPromises();
 
       expect(addToastMock).toHaveBeenCalledWith({
-        title: 'auth.login.success',
+        title: 'Logged in successfully',
         color: 'success',
       });
     });
@@ -187,7 +187,7 @@ describe('Login Component', () => {
       await flushPromises();
 
       expect(addToastMock).toHaveBeenCalledWith({
-        title: 'auth.login.error',
+        title: 'Login failed',
         color: 'error',
       });
     });
@@ -279,7 +279,7 @@ describe('Login Component', () => {
 
       expect(authenticateMock).toHaveBeenCalledWith('test@example.com');
       expect(addToastMock).toHaveBeenCalledWith({
-        title: 'auth.login.success',
+        title: 'Logged in successfully',
         color: 'success',
       });
     });

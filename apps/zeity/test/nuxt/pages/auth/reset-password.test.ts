@@ -173,7 +173,7 @@ describe('Reset Password Page', () => {
       await flushPromises();
 
       expect(addToastMock).toHaveBeenCalledWith({
-        title: 'auth.resetPassword.success',
+        title: 'Password reset successfully',
         color: 'success',
       });
       expect(fetchMock).toHaveBeenCalled();
@@ -200,7 +200,7 @@ describe('Reset Password Page', () => {
       await flushPromises();
 
       expect(addToastMock).toHaveBeenCalledWith({
-        title: 'auth.resetPassword.error',
+        title: 'Error resetting password',
         color: 'error',
       });
       expect(navigateToMock).not.toHaveBeenCalled();
