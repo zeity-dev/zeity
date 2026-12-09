@@ -28,7 +28,7 @@
     "@zeity/types": "workspace:^",
     "@zeity/utils": "workspace:^",
     "date-fns": "catalog:",
-    "jose": "^6.2.19",
+    "jose": "^6.3.1",
     "qrcode.vue": "catalog:",
     "unemail": "^0.7.0",
     "vue": "catalog:",
@@ -37,7 +37,7 @@
   "devDependencies": {
     "@iconify-json/lucide": "catalog:dev",
     "@iconify-json/ri": "catalog:dev",
-    "@iconify-json/simple-icons": "^1.2.105",
+    "@iconify-json/simple-icons": "^1.2.106",
     "@nuxt/hints": "catalog:dev",
     "@nuxt/image": "catalog:",
     "@nuxt/test-utils": "^4.4.0",
@@ -52,7 +52,7 @@
     "nuxt": "catalog:",
     "nuxt-auth-utils": "^0.6.2",
     "nuxt-security": "catalog:dev",
-    "vue-i18n": "^11.4.24",
-    "vue-tsc": "^3.3.14"
+    "vue-i18n": "^11.4.27",
+    "vue-tsc": "^3.4.1"
   }
 }
