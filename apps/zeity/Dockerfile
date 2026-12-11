@@ -1,5 +1,5 @@
 # base stage
-FROM node:26.14.0-alpine AS node-alpine
+FROM node:26.15.0-alpine AS node-alpine
 
 RUN apk update --no-cache && \
     apk upgrade && \
