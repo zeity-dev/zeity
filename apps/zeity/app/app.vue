@@ -11,6 +11,7 @@ import {
   UApp,
 } from '#components';
 import { useSettings } from '~/composables/settings';
+import { useOrganisationStore } from '~/stores/organisationStore';
 import { useProjectStore } from '~/stores/projectStore';
 import { useTimerStore } from '~/stores/timerStore';
 
@@ -20,10 +21,12 @@ const locales = {
 };
 
 const timerStore = useTimerStore();
+const organisationStore = useOrganisationStore();
 const projectStore = useProjectStore();
 const settings = useSettings();
 
 timerStore.init();
+organisationStore.init();
 projectStore.init();
 await settings.init();
 

@@ -1,11 +1,13 @@
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { defineStore } from 'pinia';
 import { useCookie } from '#app';
 import { useUserSession } from '#imports';
 import type { LocalOrganisation } from '~/types/local-user';
+import { useLocalStorage } from '~/utils/localstorage';
 import { useEntityStore } from './entityStore';
 
 const ORGANISATION_COOKIE_NAME = 'organisation';
+const ORGANISATIONS_STORAGE_KEY = 'organisations';
 
 export const useOrganisationStore = defineStore('organisation', () => {
   const { loggedIn } = useUserSession();
@@ -17,6 +19,28 @@ export const useOrganisationStore = defineStore('organisation', () => {
 
   // Organisations
   const organisationsStore = useEntityStore<LocalOrganisation>('organisations');
+
+  function loadFromLocalStorage() {
+    const organisations = useLocalStorage().getItem<LocalOrganisation[]>(
+      ORGANISATIONS_STORAGE_KEY,
+    );
+    if (!organisations) return;
+
+    organisationsStore.upsertMany(organisations);
+  }
+
+  function init() {
+    if (import.meta.client) {
+      if (loggedIn.value) {
+        loadFromLocalStorage();
+      } else {
+        useLocalStorage().removeItem(ORGANISATIONS_STORAGE_KEY);
+      }
+      watch(organisationsStore.getAll(), organisations => {
+        useLocalStorage().setItem(ORGANISATIONS_STORAGE_KEY, organisations);
+      });
+    }
+  }
 
   const currentOrganisationCookie = useCookie(ORGANISATION_COOKIE_NAME, {
     sameSite: 'lax',
@@ -77,6 +101,9 @@ export const useOrganisationStore = defineStore('organisation', () => {
   }
 
   return {
+    init,
+    loadFromLocalStorage,
+
     currentOrganisation,
     currentOrganisationId,
     setCurrentOrganisationId,
