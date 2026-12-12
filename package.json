@@ -21,13 +21,13 @@
   },
   "devDependencies": {
     "@e18e/eslint-plugin": "^0.8.1",
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
     "@vitest/browser-playwright": "^5.1.2",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint-plugin-regexp": "^3.3.3",
     "knip": "^6.55.0",
-    "oxfmt": "^0.81.0",
+    "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
@@ -35,5 +35,5 @@
   "resolutions": {
     "zod": "^4.6.7"
   },
-  "packageManager": "pnpm@12.25.1"
+  "packageManager": "pnpm@12.29.0"
 }
