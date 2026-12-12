@@ -5,6 +5,7 @@ import { useAuth } from '~/composables/auth';
 
 const { useUserSessionMock } = vi.hoisted(() => ({
   useUserSessionMock: vi.fn(() => ({
+    ready: ref(true),
     loggedIn: ref(true),
     clear: vi.fn(),
     fetch: vi.fn(),
@@ -29,6 +30,7 @@ describe('auth composable', () => {
   beforeEach(() => {
     vi.resetAllMocks();
     useUserSessionMock.mockImplementation(() => ({
+      ready: ref(true),
       loggedIn: ref(true),
       clear: vi.fn(),
       fetch: vi.fn(),
@@ -45,6 +47,7 @@ describe('auth composable', () => {
     it('should handle session expiration', async () => {
       const sessionClearMock = vi.fn();
       useUserSessionMock.mockImplementationOnce(() => ({
+        ready: ref(true),
         loggedIn: ref(true),
         clear: sessionClearMock,
         fetch: vi.fn(),
@@ -79,6 +82,7 @@ describe('auth composable', () => {
     it('should clear the session and navigate to auth page', async () => {
       const sessionClearMock = vi.fn();
       useUserSessionMock.mockImplementationOnce(() => ({
+        ready: ref(true),
         loggedIn: ref(true),
         clear: sessionClearMock,
         fetch: vi.fn(),
