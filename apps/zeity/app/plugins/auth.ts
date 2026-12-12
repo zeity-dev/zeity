@@ -5,7 +5,7 @@ import { useOrganisation } from '~/composables/organisation';
 import { useUser } from '~/composables/user';
 
 export default defineNuxtPlugin(async () => {
-  const { loggedIn } = useUserSession();
+  const { loggedIn, ready } = useUserSession();
   const { fetchUser, reset } = useUser();
   const {
     currentOrganisationId,
@@ -15,9 +15,11 @@ export default defineNuxtPlugin(async () => {
   } = useOrganisation();
 
   watch(
-    loggedIn,
-    async value => {
-      if (value) {
+    () => [ready.value, loggedIn.value] as const,
+    async ([isReady, isLoggedIn]) => {
+      if (!isReady) return;
+
+      if (isLoggedIn) {
         await fetchUser();
         const orgId = currentOrganisationId.value;
         if (orgId && findOrganisationById(orgId).value) {

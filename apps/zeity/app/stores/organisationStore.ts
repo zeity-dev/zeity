@@ -10,7 +10,7 @@ const ORGANISATION_COOKIE_NAME = 'organisation';
 const ORGANISATIONS_STORAGE_KEY = 'organisations';
 
 export const useOrganisationStore = defineStore('organisation', () => {
-  const { loggedIn } = useUserSession();
+  const { loggedIn, ready } = useUserSession();
 
   const loading = ref(false);
   function setLoading(value: boolean) {
@@ -28,14 +28,18 @@ export const useOrganisationStore = defineStore('organisation', () => {
   }
 
   function init() {
-    if (loggedIn.value) {
+    if (!ready.value || loggedIn.value) {
       loadFromLocalStorage();
     } else {
       useLocalStorage().removeItem(ORGANISATIONS_STORAGE_KEY);
     }
-    watch(organisationsStore.getAll(), organisations => {
-      useLocalStorage().setItem(ORGANISATIONS_STORAGE_KEY, organisations);
-    });
+    watch(
+      organisationsStore.getAll(),
+      organisations => {
+        useLocalStorage().setItem(ORGANISATIONS_STORAGE_KEY, organisations);
+      },
+      { immediate: true },
+    );
   }
 
   const currentOrganisationCookie = useCookie(ORGANISATION_COOKIE_NAME, {

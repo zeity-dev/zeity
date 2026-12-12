@@ -6,10 +6,10 @@ import { useOrganisation } from '~/composables/organisation';
 export function useAuth() {
   const { $i18n } = useNuxtApp();
   const toast = useToast();
-  const { loggedIn, clear } = useUserSession();
+  const { ready, loggedIn, clear } = useUserSession();
 
   async function refresh() {
-    if (!loggedIn.value) return;
+    if (!ready.value || !loggedIn.value) return;
     await $fetch('/api/_auth/refresh').catch(async (error: FetchError) => {
       // network error while offline — don't logout
       if (!error.response) return;
@@ -31,7 +31,7 @@ export function useAuth() {
   }
 
   return {
-    isLoggedIn: loggedIn,
+    isLoggedIn: () => ready.value && loggedIn.value,
     refresh,
     logout,
   };
