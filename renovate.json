@@ -15,6 +15,9 @@
         "enabled": true
     },
     "rangeStrategy": "bump",
+    "ignoreDeps": [
+        "@vitejs/plugin-vue"
+    ],
     "packageRules": [
         {
             "groupName": "vitest",
