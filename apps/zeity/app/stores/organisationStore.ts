@@ -21,25 +21,21 @@ export const useOrganisationStore = defineStore('organisation', () => {
   const organisationsStore = useEntityStore<LocalOrganisation>('organisations');
 
   function loadFromLocalStorage() {
-    const organisations = useLocalStorage().getItem<LocalOrganisation[]>(
-      ORGANISATIONS_STORAGE_KEY,
-    );
+    const organisations = useLocalStorage().getItem<LocalOrganisation[]>(ORGANISATIONS_STORAGE_KEY);
     if (!organisations) return;
 
     organisationsStore.upsertMany(organisations);
   }
 
   function init() {
-    if (import.meta.client) {
-      if (loggedIn.value) {
-        loadFromLocalStorage();
-      } else {
-        useLocalStorage().removeItem(ORGANISATIONS_STORAGE_KEY);
-      }
-      watch(organisationsStore.getAll(), organisations => {
-        useLocalStorage().setItem(ORGANISATIONS_STORAGE_KEY, organisations);
-      });
+    if (loggedIn.value) {
+      loadFromLocalStorage();
+    } else {
+      useLocalStorage().removeItem(ORGANISATIONS_STORAGE_KEY);
     }
+    watch(organisationsStore.getAll(), organisations => {
+      useLocalStorage().setItem(ORGANISATIONS_STORAGE_KEY, organisations);
+    });
   }
 
   const currentOrganisationCookie = useCookie(ORGANISATION_COOKIE_NAME, {
