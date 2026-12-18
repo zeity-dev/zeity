@@ -15,7 +15,7 @@
     "@nuxt/image": "catalog:",
     "@nuxt/ui": "catalog:",
     "@nuxtjs/i18n": "catalog:",
-    "@nuxtjs/seo": "^6.2.0",
+    "@nuxtjs/seo": "^6.2.1",
     "@vueuse/core": "catalog:",
     "@zeity/types": "workspace:^",
     "@zeity/utils": "workspace:^",

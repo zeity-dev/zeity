@@ -16,17 +16,17 @@ catalogs:
     # Production Dependencies - Framework, UI, Utilities
     nuxt: "^4.7.1"
     vue: ^3.5.47
-    "@nuxt/ui": ^4.13.2
+    "@nuxt/ui": ^4.13.3
     "@nuxt/image": "^2.2.1"
     "@nuxtjs/i18n": ^10.8.0
     "@vueuse/core": "^15.1.0"
     "@number-flow/vue": "^0.5.2"
-    "@pinia/nuxt": "^1.0.3"
+    "@pinia/nuxt": ^1.0.4
     date-fns: "^4.4.0"
     zod: "^4.6.7"
     # WebAuthn
     "@simplewebauthn/browser": ^14.2.0
-    "@simplewebauthn/server": ^14.2.0
+    "@simplewebauthn/server": ^14.2.1
     # Other dependencies
     "qrcode.vue": "^3.11.1"
     "@vue-email/components": "^0.0.21"
@@ -39,7 +39,7 @@ catalogs:
     "@types/node": ^26.6.12
     "@nuxt/hints": ^1.1.7
     nuxt-security: "^2.7.0"
-    "@iconify-json/lucide": ^1.2.165
+    "@iconify-json/lucide": ^1.2.167
     "@iconify-json/ri": "^1.2.10"
     drizzle-kit: "^0.31.11"
 
