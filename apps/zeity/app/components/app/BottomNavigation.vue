@@ -1,12 +1,9 @@
 <script setup lang="ts">
-import { defineAsyncComponent, watch } from 'vue';
+import { watch } from 'vue';
 import { useRoute } from '#app';
 import { UIcon, ULink, USlideover, UChip } from '#components';
 import { useNavigation } from '~/composables/navigation';
-
-const LazyAppAsideNavigation = defineAsyncComponent(
-  () => import('~/components/app/AsideNavigation.vue'),
-);
+import AppAsideNavigation from '~/components/app/AsideNavigation.vue';
 
 const { openMoreMenu, horizontalMenu } = useNavigation();
 
@@ -43,7 +40,7 @@ watch(
 
     <USlideover v-model:open="openMoreMenu" title="Menu" side="right">
       <template #body>
-        <LazyAppAsideNavigation />
+        <AppAsideNavigation />
       </template>
     </USlideover>
   </div>
