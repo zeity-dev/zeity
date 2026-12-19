@@ -53,6 +53,6 @@
     "nuxt-auth-utils": "^0.6.5",
     "nuxt-security": "catalog:dev",
     "vue-i18n": "^11.5.2",
-    "vue-tsc": "^3.4.2"
+    "vue-tsc": "^3.4.3"
   }
 }

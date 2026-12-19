@@ -15,7 +15,7 @@ catalogs:
   default:
     # Production Dependencies - Framework, UI, Utilities
     nuxt: "^4.7.1"
-    vue: ^3.5.47
+    vue: ^3.5.48
     "@nuxt/ui": ^4.13.3
     "@nuxt/image": "^2.2.1"
     "@nuxtjs/i18n": ^10.8.0
@@ -39,7 +39,7 @@ catalogs:
     "@types/node": ^26.6.12
     "@nuxt/hints": ^1.1.7
     nuxt-security: "^2.7.0"
-    "@iconify-json/lucide": ^1.2.167
+    "@iconify-json/lucide": ^1.2.168
     "@iconify-json/ri": "^1.2.10"
     drizzle-kit: "^0.31.11"
 
