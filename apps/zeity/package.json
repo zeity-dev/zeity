@@ -17,7 +17,7 @@
     "@bradenmacdonald/s3-lite-client": "^1.0.1",
     "@internationalized/date": "^3.12.4",
     "@number-flow/vue": "catalog:",
-    "@nuxtjs/html-validator": "^2.1.0",
+    "@nuxtjs/html-validator": "^2.2.0",
     "@pinia/nuxt": "catalog:",
     "@simplewebauthn/browser": "catalog:",
     "@simplewebauthn/server": "catalog:",
@@ -52,7 +52,7 @@
     "nuxt": "catalog:",
     "nuxt-auth-utils": "^0.6.5",
     "nuxt-security": "catalog:dev",
-    "vue-i18n": "^11.5.2",
-    "vue-tsc": "^3.4.2"
+    "vue-i18n": "^11.6.0",
+    "vue-tsc": "^3.4.4"
   }
 }

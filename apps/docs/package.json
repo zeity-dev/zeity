@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@number-flow/vue": "catalog:",
-    "@nuxt/content": "^3.17.0",
+    "@nuxt/content": "^3.17.1",
     "@nuxt/icon": "^2.6.5",
     "@nuxt/image": "catalog:",
     "@nuxt/ui": "catalog:",
