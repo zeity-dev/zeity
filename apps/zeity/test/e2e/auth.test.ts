@@ -1,6 +1,95 @@
+import { randomUUID } from 'node:crypto';
+import type { APIRequestContext } from '@playwright/test';
 import { expect, test } from '@nuxt/test-utils/playwright';
 
+const password = 'RegistrationVerificationTests123!';
+
+interface MailDevMessage {
+  to: Array<{ address: string }>;
+  text?: string;
+}
+
+async function findVerificationCode(recipient: string, request: APIRequestContext) {
+  const response = await request.get('http://127.0.0.1:1080/email');
+  expect(response.ok()).toBeTruthy();
+
+  const messages = (await response.json()) as MailDevMessage[];
+  const email = messages.find(message =>
+    message.to.some(address => address.address.toLowerCase() === recipient.toLowerCase()),
+  );
+
+  return email?.text?.match(/\b\d{6}\b/)?.[0];
+}
+
 test.describe('Authentication', () => {
+  test('registers a user and completes email verification', async ({
+    page,
+    goto,
+    context,
+    request,
+  }) => {
+    const email = `verification-${randomUUID()}@example.com`;
+    const name = 'Email Verification User';
+    let userCreated = false;
+
+    try {
+      await goto('/auth?tab=register', { waitUntil: 'hydration' });
+      await page.getByTestId('email-input').fill(email);
+      await page.getByTestId('name-input').fill(name);
+      await page.getByTestId('continue-button').click();
+      await page.getByTestId('password-input').fill(password);
+      await page.getByTestId('confirm-password-input').fill(password);
+
+      const registrationResponse = page.waitForResponse(response => {
+        const url = new URL(response.url());
+        return url.pathname === '/api/auth/register' && response.request().method() === 'POST';
+      });
+      await page.getByTestId('submit-button').click();
+      expect((await registrationResponse).status()).toBe(201);
+      userCreated = true;
+
+      await expect(page).toHaveURL(/\/user\/verify$/);
+
+      let verificationCode: string | undefined;
+      await expect
+        .poll(
+          async () => {
+            verificationCode = await findVerificationCode(email, request);
+            return verificationCode;
+          },
+          { timeout: 15_000 },
+        )
+        .toBeDefined();
+
+      if (!verificationCode) {
+        throw new Error(`No verification code was delivered to ${email}`);
+      }
+
+      const codeInputs = page.locator('input[autocomplete="one-time-code"]');
+      await expect(codeInputs).toHaveCount(6);
+      await codeInputs.first().pressSequentially(verificationCode);
+
+      const verificationResponse = page.waitForResponse(response => {
+        const url = new URL(response.url());
+        return url.pathname === '/api/user/verify' && response.request().method() === 'POST';
+      });
+      await page.locator('form button[type="submit"]').click();
+      expect((await verificationResponse).status()).toBe(202);
+
+      await expect(page).toHaveURL(/\/organisations\/create$/);
+      const currentUser = await context.request.get('/api/user/current');
+      expect(currentUser.status()).toBe(200);
+      expect(await currentUser.json()).toMatchObject({
+        user: { email, emailVerified: true },
+      });
+    } finally {
+      if (userCreated) {
+        const deletion = await context.request.delete('/api/user/current');
+        expect(deletion.status()).toBe(204);
+      }
+    }
+  });
+
   test.describe('Login Page', () => {
     test('should load login page', async ({ page, goto }) => {
       await goto('/auth', { waitUntil: 'hydration' });
