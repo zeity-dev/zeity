@@ -12,6 +12,10 @@ const { useUserSessionMock } = vi.hoisted(() => ({
   })),
 }));
 
+const { setCurrentOrganisationIdMock } = vi.hoisted(() => ({
+  setCurrentOrganisationIdMock: vi.fn<(id: string | null | undefined) => void>(),
+}));
+
 const fetchMock = vi.hoisted(() => vi.fn());
 const navigateToMock = vi.hoisted(() => vi.fn());
 const addToastMock = vi.hoisted(() => vi.fn());
@@ -19,7 +23,7 @@ mockNuxtImport('useUserSession', () => useUserSessionMock);
 mockNuxtImport('useToast', () => () => ({ add: addToastMock }));
 mockNuxtImport('useOrganisation', () => () => ({
   currentOrganisationId: ref(undefined),
-  setCurrentOrganisationId: vi.fn(),
+  setCurrentOrganisationId: setCurrentOrganisationIdMock,
   getAllOrganisations: vi.fn(() => ref([])),
   findOrganisationById: vi.fn(() => ref(undefined)),
 }));
@@ -90,6 +94,7 @@ describe('auth composable', () => {
 
       await useAuth().logout();
 
+      expect(setCurrentOrganisationIdMock).toHaveBeenCalledWith(null);
       expect(sessionClearMock).toHaveBeenCalled();
       expect(navigateToMock).toHaveBeenCalledWith('/auth');
     });

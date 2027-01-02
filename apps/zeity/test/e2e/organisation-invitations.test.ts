@@ -222,6 +222,7 @@ test.describe('Organisation invitations', () => {
           ).toBeVisible();
           await emailAcceptedPage.getByRole('button', { name: 'Accept Invitation' }).click();
           await expect(emailAcceptedPage).toHaveURL('/user');
+          await expect(emailAcceptedPage.getByLabel('Email')).toHaveValue(uiEmails.emailAccepted);
         });
 
         await test.step('recipient rejects an invitation from their organisation list', async () => {

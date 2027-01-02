@@ -34,7 +34,7 @@ const { deleteUser } = useUser();
 const deleteModalOpen = ref(false);
 
 const noOrganisations = computed(() => {
-  return (props.organisations.length ?? 0) < 1;
+  return (props.organisations?.length ?? 0) < 1;
 });
 
 async function handleDeleteUser() {

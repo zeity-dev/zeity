@@ -45,6 +45,7 @@ export default defineNuxtConfig({
   appConfig: {
     buildDate: new Date().toISOString(),
   },
+  ssr: false,
   pwa: {
     path: '~~/pwa.config.ts',
   },

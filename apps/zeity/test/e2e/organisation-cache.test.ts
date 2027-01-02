@@ -81,8 +81,25 @@ test('restores the current organisation when the PWA is reopened', async ({
     await expect
       .poll(() => reopenedPage.evaluate(() => Boolean(navigator.serviceWorker.controller)))
       .toBe(true);
+
+    await reopenedPage.getByRole('button', { name: 'Organisation Cache User' }).click();
+    await reopenedPage.getByRole('menuitem', { name: 'Logout' }).click();
+
+    await expect(reopenedPage).toHaveURL(/\/auth$/);
+    await expect
+      .poll(async () =>
+        (await activeContext.cookies(baseURL)).some(cookie => cookie.name === 'organisation'),
+      )
+      .toBe(false);
   } finally {
     try {
+      if (userCreated) {
+        const login = await activeContext.request.post('/api/auth/login', {
+          data: { email, password },
+        });
+        expect(login.status()).toBe(201);
+      }
+
       if (organisationId) {
         const deletion = await activeContext.request.delete(`/api/organisation/${organisationId}`);
         expect(deletion.status()).toBe(204);
