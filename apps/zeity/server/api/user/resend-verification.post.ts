@@ -33,12 +33,7 @@ export default defineHandler(async event => {
   await deleteUsersOTPs(user.id, OTP_TYPE_EMAIL_VERIFICATION);
 
   const otp = await createEmailVerificationOTP(session.user.id);
-  await useMailer().sendMessageMail(
-    { email: user.email, name: user.name },
-    'Verify your email',
-    ['Please verify your email address by entering the code below:'],
-    [{ children: [{ text: otp, class: 'font-bold text-2xl' }] }],
-  );
+  await useMailer(event).sendVerificationMail({ email: user.email, name: user.name }, otp);
 
   return new Response(null, { status: 204 });
 });

@@ -54,14 +54,10 @@ export default defineEventHandler(async event => {
 
     await tx.delete(authOTP).where(eq(authOTP.id, request.id));
 
-    await useMailer().sendMessageMail(
-      { email: user.email, name: user.name },
-      `Your Password Has Been Reset`,
-      [
-        `This is a confirmation that the password for your account ${user.email} has just been changed.`,
-      ],
-      [],
-    );
+    await useMailer(event).sendPasswordResetConfirmationMail({
+      email: user.email,
+      name: user.name,
+    });
 
     await storeUserSession(event, user);
   });

@@ -72,7 +72,7 @@ export default defineWebAuthnRegisterEventHandler({
 
     const otp = await createEmailVerificationOTP(dbUser.id);
 
-    await useMailer().sendWelcomeMail({ email: dbUser.email, name: dbUser.name }, otp);
+    await useMailer(event).sendWelcomeMail({ email: dbUser.email, name: dbUser.name }, otp);
   },
 
   async excludeCredentials(event, username) {

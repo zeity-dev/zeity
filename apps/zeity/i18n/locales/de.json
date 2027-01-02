@@ -1,5 +1,41 @@
 {
   "appName": "Zeity",
+  "emails": {
+    "welcome": {
+      "subject": "Willkommen bei {appName}",
+      "preview": "Ihr {appName}-Konto ist startklar.",
+      "greeting": "Hallo, {name}!",
+      "thanks": "Vielen Dank für Ihre Registrierung bei {appName}. Wir freuen uns, Sie dabei zu haben!",
+      "otpInstruction": "Um Ihre Registrierung abzuschließen, geben Sie diesen Einmalcode (OTP) in der App ein:",
+      "otpValidity": "Der Code ist 10 Minuten gültig.",
+      "ignore": "Falls Sie sich nicht bei {appName} registriert haben, ignorieren Sie diese E-Mail bitte."
+    },
+    "verify": {
+      "subject": "E-Mail-Adresse bestätigen",
+      "instructions": "Bitte bestätigen Sie Ihre E-Mail-Adresse, indem Sie den folgenden Code eingeben:"
+    },
+    "passwordReset": {
+      "subject": "Anfrage zum Zurücksetzen des Passworts",
+      "message": "Sie haben das Zurücksetzen Ihres Passworts angefordert.",
+      "button": "Passwort zurücksetzen",
+      "expiration": "Falls Sie dies nicht angefordert haben, ignorieren Sie diese E-Mail bitte. Der Link läuft in einer Stunde ab."
+    },
+    "passwordResetComplete": {
+      "subject": "Ihr Passwort wurde zurückgesetzt",
+      "message": "Das Passwort für Ihr Konto {email} wurde gerade geändert."
+    },
+    "invitation": {
+      "subject": "Einladung zum Beitritt zu {organisation}",
+      "message": "Sie wurden eingeladen, {organisation} beizutreten.",
+      "button": "Einladung annehmen"
+    },
+    "joinRequest": {
+      "subject": "Neue Beitrittsanfrage für {organisation}",
+      "message": "{userName} hat angefragt, {organisation} beizutreten.",
+      "requesterMessage": "Nachricht: „{message}“",
+      "button": "Beitrittsanfragen ansehen"
+    }
+  },
   "common": {
     "actions": "Aktionen",
     "add": "Hinzufügen",

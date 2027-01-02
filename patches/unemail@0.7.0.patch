@@ -1,0 +1,13 @@
+diff --git a/dist/drivers/_mime.mjs b/dist/drivers/_mime.mjs
+index a56bb2c40f050a4e54e2d5eadf0755c8008680e6..e4588bbd853b64eb4a797b947ba02eec27904e15 100644
+--- a/dist/drivers/_mime.mjs
++++ b/dist/drivers/_mime.mjs
+@@ -166,7 +166,7 @@ function encodeHeaderValue(value) {
+ 		words.push(`=?utf-8?B?${bytesToBase64(bytes.subarray(start, end))}?=`);
+ 		start = end;
+ 	}
+-	return words.join("\r\n ");
++	return words.join(" ");
+ }
+ 
+ function quoteParameter(value) {

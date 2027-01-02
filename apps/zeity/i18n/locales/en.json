@@ -1,5 +1,41 @@
 {
   "appName": "Zeity",
+  "emails": {
+    "welcome": {
+      "subject": "Welcome to {appName}",
+      "preview": "Your {appName} account is ready to get started.",
+      "greeting": "Hi, {name}!",
+      "thanks": "Thank you for signing up for {appName}. We're excited to have you on board!",
+      "otpInstruction": "To complete your registration, please enter the following one-time password (OTP) in the app:",
+      "otpValidity": "This OTP is valid for 10 minutes.",
+      "ignore": "If you did not sign up for {appName}, please ignore this email."
+    },
+    "verify": {
+      "subject": "Verify your email",
+      "instructions": "Please verify your email address by entering the code below:"
+    },
+    "passwordReset": {
+      "subject": "Password Reset Request",
+      "message": "You have requested to reset your password.",
+      "button": "Reset Password",
+      "expiration": "If you did not request this, please ignore this email. The link will expire in one hour."
+    },
+    "passwordResetComplete": {
+      "subject": "Your Password Has Been Reset",
+      "message": "This is a confirmation that the password for your account {email} has just been changed."
+    },
+    "invitation": {
+      "subject": "Invitation to join {organisation}",
+      "message": "You have been invited to join {organisation}.",
+      "button": "Accept Invitation"
+    },
+    "joinRequest": {
+      "subject": "New join request for {organisation}",
+      "message": "{userName} has requested to join {organisation}.",
+      "requesterMessage": "Message: \"{message}\"",
+      "button": "Review Join Requests"
+    }
+  },
   "common": {
     "actions": "Actions",
     "add": "Add",
