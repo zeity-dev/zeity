@@ -1,4 +1,5 @@
 import type { FetchError } from 'ofetch';
+import { computed } from 'vue';
 import { navigateTo, useNuxtApp } from '#app';
 import { $fetch, useToast, useUserSession } from '#imports';
 import { useOrganisation } from '~/composables/organisation';
@@ -6,7 +7,7 @@ import { useOrganisation } from '~/composables/organisation';
 export function useAuth() {
   const { $i18n } = useNuxtApp();
   const toast = useToast();
-  const { ready, loggedIn, clear } = useUserSession();
+  const { ready, loggedIn, user, clear } = useUserSession();
 
   async function refresh() {
     if (!ready.value || !loggedIn.value) return;
@@ -25,13 +26,14 @@ export function useAuth() {
   }
 
   async function logout() {
-    useOrganisation().currentOrganisationId.value = undefined;
+    useOrganisation().setCurrentOrganisationId(null);
     await clear();
     await navigateTo('/auth');
   }
 
   return {
-    isLoggedIn: () => ready.value && loggedIn.value,
+    user: user,
+    isLoggedIn: computed(() => ready.value && loggedIn.value),
     refresh,
     logout,
   };

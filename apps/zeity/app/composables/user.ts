@@ -1,4 +1,4 @@
-import { type NuxtError, useLazyFetch } from '#app';
+import { type NuxtError, useFetch } from '#app';
 import { $fetch, storeToRefs, useUserSession } from '#imports';
 import type { User } from '@zeity/database/user';
 import { useOrganisationStore } from '~/stores/organisationStore';
@@ -35,7 +35,7 @@ export function useUser() {
   function fetchUser() {
     userStore.setLoading(true);
 
-    return useLazyFetch('/api/user/current')
+    return useFetch('/api/user/current')
       .then(result => {
         if (result?.status?.value === 'success') {
           const { user, organisations } = result.data?.value || {};

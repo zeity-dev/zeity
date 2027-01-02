@@ -3,7 +3,6 @@ import { computed } from 'vue';
 import type { DropdownMenuItem } from '@nuxt/ui';
 import { useI18n } from 'vue-i18n';
 import { UAvatar, UButton, UDropdownMenu } from '#components';
-import { useUserSession } from '#imports';
 import { useAuth } from '~/composables/auth';
 import { useImagePaths } from '~/composables/useImagePaths';
 import { useUser } from '~/composables/user';
@@ -16,8 +15,7 @@ defineProps({
 });
 
 const { t } = useI18n();
-const { user } = useUserSession();
-const { isLoggedIn, logout } = useAuth();
+const { user, isLoggedIn, logout } = useAuth();
 const { loading } = useUser();
 const { getUserImagePath } = useImagePaths();
 
@@ -61,10 +59,10 @@ const items = computed<DropdownMenuItem[][]>(() => [
         <UAvatar :src="getUserImagePath(user)" :alt="user?.name" size="xl" />
         <div class="flex flex-col overflow-hidden">
           <h3 class="text-base font-semibold truncate">
-            {{ user.name }}
+            {{ user?.name }}
           </h3>
           <p class="text-xs text-muted truncate">
-            {{ user.email }}
+            {{ user?.email }}
           </p>
         </div>
       </template>
