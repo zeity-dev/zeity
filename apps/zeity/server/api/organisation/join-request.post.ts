@@ -116,29 +116,20 @@ export default defineEventHandler(async event => {
   const baseUrl = getRequestURL(event).origin;
   const joinRequestsUrl = `${baseUrl}/organisations/${organisationId}/invite`;
 
-  const mailer = useMailer();
+  const mailer = useMailer(event);
   const userName = session.user.name || session.user.email;
 
   await Promise.allSettled(
     admins.map(admin =>
-      mailer.sendMessageMail(
+      mailer.sendJoinRequestMail(
         { email: admin.user.email, name: admin.user.name },
-        `New join request for ${organisation.name}`,
-        [
-          `${userName} has requested to join ${organisation.name}.`,
-          ...(body.data.message ? [`Message: "${body.data.message}"`] : []),
-        ],
-        [
-          {
-            class: 'text-center',
-            children: [
-              {
-                url: joinRequestsUrl,
-                text: 'Review Join Requests',
-              },
-            ],
-          },
-        ],
+        {
+          organisation: organisation.name,
+          userName,
+          requesterMessage: body.data.message,
+          link: joinRequestsUrl,
+        },
+        admin.locale ?? undefined,
       ),
     ),
   );

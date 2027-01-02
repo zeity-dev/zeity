@@ -50,29 +50,9 @@ export default defineEventHandler(async event => {
 
   const link = await useUserPasswordReset(event).generateResetLink(dbUser.id);
 
-  await useMailer().sendMessageMail(
+  await useMailer(event).sendPasswordResetMail(
     { email: dbUser.email, name: dbUser.name },
-    `Password Reset Request`,
-    [`You have requested to reset your password.`],
-    [
-      {
-        class: 'text-center',
-        children: [
-          {
-            url: link,
-            text: 'Reset Password',
-          },
-        ],
-      },
-      {
-        children: [
-          {
-            class: 'text-sm text-gray-500',
-            text: 'If you did not request this, please ignore this email. The link will expire in one hour.',
-          },
-        ],
-      },
-    ],
+    link,
   );
 
   return setResponseStatus(event, 201);

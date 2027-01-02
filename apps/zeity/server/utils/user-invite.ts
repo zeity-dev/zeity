@@ -54,20 +54,9 @@ export async function sendInviteMail(
 ) {
   const link = await useUserInvite(event).generateLink(invite.id);
 
-  await useMailer().sendMessageMail(
+  await useMailer(event).sendOrganisationInviteMail(
     { email: invite.email },
-    `Invitation to join ${organisation.name}`,
-    [`You have been invited to join ${organisation.name}.`],
-    [
-      {
-        class: 'text-center',
-        children: [
-          {
-            url: link,
-            text: 'Accept Invitation',
-          },
-        ],
-      },
-    ],
+    organisation.name,
+    link,
   );
 }

@@ -1,5 +1,4 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import vuePlugin from '@vitejs/plugin-vue';
 import packageJson from '../../package.json' with { type: 'json' };
 
 const isProd = process.env.NODE_ENV === 'production';
@@ -16,7 +15,7 @@ export default defineNuxtConfig({
     typescriptPlugin: true,
     viteEnvironmentApi: true,
     viewTransition: true,
-    nitroAutoImports: false,
+    nitroAutoImports: true,
   },
   modules: [
     '@nuxt/hints',
@@ -28,7 +27,11 @@ export default defineNuxtConfig({
     'nuxt-security',
     'nuxt-auth-utils',
     '@vite-pwa/nuxt',
+    'nuxt-email-renderer',
   ],
+  nuxtEmailRenderer: {
+    typedTemplates: true,
+  },
   $test: {
     pwa: {
       pwaAssets: {
@@ -232,10 +235,7 @@ export default defineNuxtConfig({
   nitro: {
     compressPublicAssets: true,
     imports: {
-      autoImport: false,
-    },
-    rollupConfig: {
-      plugins: [vuePlugin()],
+      autoImport: true,
     },
     esbuild: {
       options: {

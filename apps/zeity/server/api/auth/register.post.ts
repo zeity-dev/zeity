@@ -65,7 +65,7 @@ export default defineEventHandler(async event => {
 
   const otp = await createEmailVerificationOTP(dbUser.id);
 
-  await useMailer().sendWelcomeMail({ email: dbUser.email, name: dbUser.name }, otp);
+  await useMailer(event).sendWelcomeMail({ email: dbUser.email, name: dbUser.name }, otp);
 
   return setResponseStatus(event, 201);
 });

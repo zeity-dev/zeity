@@ -1,32 +1,95 @@
-import type { Component } from 'vue';
-import { render, type ExtractComponentProps } from '@vue-email/render';
-import MailMessage from '../mail/MailMessage.vue';
-import MailWelcome from '../mail/MailWelcome.vue';
+import type { MailLocale } from '~~/shared/types/mail';
 
-async function renderVueMail<T extends Component>(component: T, props?: ExtractComponentProps<T>) {
-  const [html, text] = await Promise.all([
-    render(component, props, { pretty: import.meta.dev ?? false }),
-    render(component, props, { plainText: true }),
-  ]);
+type EmailWelcomeProps = {
+  name: string;
+  otp: string;
+  locale: MailLocale;
+};
 
+type EmailVerificationProps = {
+  otp: string;
+  locale: MailLocale;
+};
+
+type EmailPasswordResetProps = {
+  link: string;
+  locale: MailLocale;
+};
+
+type EmailPasswordResetConfirmationProps = {
+  email: string;
+  locale: MailLocale;
+};
+
+type EmailOrganisationInviteProps = {
+  organisation: string;
+  link: string;
+  locale: MailLocale;
+};
+
+type EmailJoinRequestProps = {
+  organisation: string;
+  userName: string;
+  requesterMessage?: string;
+  link: string;
+  locale: MailLocale;
+};
+
+function renderOptions(locale: MailLocale) {
   return {
-    html,
-    text,
+    pretty: import.meta.dev ?? false,
+    plainText: true,
+    locale,
   };
 }
 
-function renderWelcomeMail(props: ExtractComponentProps<typeof MailWelcome>) {
-  return renderVueMail(MailWelcome, props);
+function renderWelcomeMail(props: Omit<EmailWelcomeProps, 'locale'>, locale: MailLocale) {
+  return renderEmailComponent('EmailWelcome', { ...props, locale }, renderOptions(locale));
 }
 
-function renderMessageMail(props: ExtractComponentProps<typeof MailMessage>) {
-  return renderVueMail(MailMessage, props);
+function renderVerificationMail(
+  props: Omit<EmailVerificationProps, 'locale'>,
+  locale: MailLocale,
+) {
+  return renderEmailComponent('EmailVerification', { ...props, locale }, renderOptions(locale));
+}
+
+function renderPasswordResetMail(
+  props: Omit<EmailPasswordResetProps, 'locale'>,
+  locale: MailLocale,
+) {
+  return renderEmailComponent('EmailPasswordReset', { ...props, locale }, renderOptions(locale));
+}
+
+function renderPasswordResetConfirmationMail(
+  props: Omit<EmailPasswordResetConfirmationProps, 'locale'>,
+  locale: MailLocale,
+) {
+  return renderEmailComponent(
+    'EmailPasswordResetConfirmation',
+    { ...props, locale },
+    renderOptions(locale),
+  );
+}
+
+function renderOrganisationInviteMail(
+  props: Omit<EmailOrganisationInviteProps, 'locale'>,
+  locale: MailLocale,
+) {
+  return renderEmailComponent('EmailOrganisationInvite', { ...props, locale }, renderOptions(locale));
+}
+
+function renderJoinRequestMail(props: Omit<EmailJoinRequestProps, 'locale'>, locale: MailLocale) {
+  return renderEmailComponent('EmailJoinRequest', { ...props, locale }, renderOptions(locale));
 }
 
 export function useMailTemplate() {
   return {
-    renderVueMail,
-    renderMessageMail,
+    renderJoinRequestMail,
+    renderOrganisationInviteMail,
+    renderPasswordResetConfirmationMail,
+    renderPasswordResetMail,
+    renderVerificationMail,
     renderWelcomeMail,
   };
 }

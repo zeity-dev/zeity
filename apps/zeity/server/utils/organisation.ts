@@ -6,6 +6,7 @@ import { organisationMembers } from '@zeity/database/organisation-member';
 import { organisationTeams } from '@zeity/database/organisation-team';
 import { organisationTeamMembers } from '@zeity/database/organisation-team-member';
 import { users } from '@zeity/database/user';
+import { userSettings } from '@zeity/database/user-settings';
 import {
   ORGANISATION_MEMBER_ROLE_ADMIN,
   ORGANISATION_MEMBER_ROLE_OWNER,
@@ -96,6 +97,7 @@ export function getOrganisationAdmins(organisationId: string) {
       id: organisationMembers.id,
       role: organisationMembers.role,
       userId: organisationMembers.userId,
+      locale: userSettings.locale,
       user: {
         name: users.name,
         email: users.email,
@@ -103,6 +105,13 @@ export function getOrganisationAdmins(organisationId: string) {
     })
     .from(organisationMembers)
     .innerJoin(users, eq(organisationMembers.userId, users.id))
+    .leftJoin(
+      userSettings,
+      and(
+        eq(userSettings.userId, users.id),
+        eq(userSettings.organisationId, organisationId),
+      ),
+    )
     .where(
       and(
         eq(organisationMembers.organisationId, organisationId),

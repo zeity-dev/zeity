@@ -29,7 +29,6 @@ catalogs:
     "@simplewebauthn/server": ^14.2.1
     # Other dependencies
     "qrcode.vue": "^3.11.1"
-    "@vue-email/components": "^0.0.21"
     "drizzle-orm": "^0.45.4"
     pg: "^8.23.1"
 
@@ -60,3 +59,5 @@ allowBuilds:
   esbuild: false
   unrs-resolver: false
   vue-demi: false
+patchedDependencies:
+  unemail@0.7.0: patches/unemail@0.7.0.patch
